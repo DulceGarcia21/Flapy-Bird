@@ -13174,7 +13174,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf53b442925c0ae48859b477c6b35ab5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  velocidad: 3
+  velocidad: 4
   fuerza_rebote: 5
   divisorRotacion: 21
   esta_vivo: 1
@@ -13182,10 +13182,10 @@ MonoBehaviour:
   highScore: 0
   txtScore: {fileID: 1028224118}
   txtHighScore: {fileID: 302875257}
-  reproductor: {fileID: 0}
-  sonidoVuela: {fileID: 0}
-  sonidoPuntos: {fileID: 0}
-  sonidoMuerte: {fileID: 0}
+  reproductor: {fileID: 1418486765}
+  sonidoVuela: {fileID: 8300000, guid: a1226001f69516d41a6f8b876bdf28f0, type: 3}
+  sonidoPuntos: {fileID: 8300000, guid: dcf5eea30e8317645b5ab59ca101e2f5, type: 3}
+  sonidoMuerte: {fileID: 8300000, guid: e7eff7440287f9641b9de26e9a958fd0, type: 3}
 --- !u!82 &1418486765
 AudioSource:
   m_ObjectHideFlags: 0
