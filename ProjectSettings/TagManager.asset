@@ -7,6 +7,8 @@ TagManager:
   - btnVolar
   - fondo
   - piso
+  - tubo grupo
+  - tubo
   layers:
   - Default
   - TransparentFX
