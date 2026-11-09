@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - btnVolar
+  - fondo
+  - piso
   layers:
   - Default
   - TransparentFX
@@ -41,6 +43,21 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: fondo
+    uniqueID: 1774642055
+    locked: 0
+  - name: piso
+    uniqueID: 2611981
+    locked: 0
+  - name: tubos
+    uniqueID: 2783717421
+    locked: 0
+  - name: flapy
+    uniqueID: 1739295067
+    locked: 0
+  - name: puntos y similares
+    uniqueID: 3094086347
     locked: 0
   m_RenderingLayers:
   - Default
