@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class Player : MonoBehaviour
 {
@@ -16,12 +17,19 @@ public class Player : MonoBehaviour
     private bool ya_volo = false;
     public bool esta_vivo = true;
 
+    public int score = 0;
+    public int highScore = 0;
+    public TextMeshProUGUI txtScore;
+    public TextMeshProUGUI txtHighScore;
+
+    public AudioSource reproductor;
+    public AudioClip sonidoVuela;
+    public AudioClip sonidoPuntos;
+    public AudioClip sonidoMuerte;
+
     void Awake()
     {
-        if (instancia == null)
-        {
-            instancia = this;
-        }
+        if (instancia == null) instancia = this;
 
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
@@ -32,14 +40,22 @@ public class Player : MonoBehaviour
             boton_volar = objBoton.GetComponent<Button>();
             boton_volar.onClick.AddListener(VuelaPajaro);
         }
+
+        highScore = PlayerPrefs.GetInt("MejorPuntaje", 0);
+        ActualizarUI();
     }
 
     public void VuelaPajaro()
     {
-        Debug.Log("¡El botón sí funciona!");
         if (esta_vivo)
         {
             ya_volo = true;
+
+            if (reproductor != null && sonidoVuela != null)
+            {
+                reproductor.clip = sonidoVuela;
+                reproductor.Play();
+            }
         }
     }
 
@@ -73,5 +89,49 @@ public class Player : MonoBehaviour
     public float ObtenerPosicionEnX()
     {
         return transform.position.x;
+    }
+
+    void OnTriggerEnter2D(Collider2D objetoColisionado)
+    {
+        if (objetoColisionado.gameObject.tag == "tubo grupo" && esta_vivo)
+        {
+            score++;
+
+            if (score > highScore)
+            {
+                highScore = score;
+                PlayerPrefs.SetInt("MejorPuntaje", highScore);
+                PlayerPrefs.Save();
+            }
+
+            ActualizarUI();
+
+            if (reproductor != null && sonidoPuntos != null)
+            {
+                reproductor.clip = sonidoPuntos;
+                reproductor.Play();
+            }
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D objetoColisionado)
+    {
+        if ((objetoColisionado.gameObject.tag == "piso" || objetoColisionado.gameObject.tag == "tubo") && esta_vivo)
+        {
+            esta_vivo = false;
+            anim.SetTrigger("muere");
+
+            if (reproductor != null && sonidoMuerte != null)
+            {
+                reproductor.clip = sonidoMuerte;
+                reproductor.Play();
+            }
+        }
+    }
+
+    void ActualizarUI()
+    {
+        if (txtScore != null) txtScore.text = score.ToString();
+        if (txtHighScore != null) txtHighScore.text = "Rï¿½cord: " + highScore.ToString();
     }
 }
