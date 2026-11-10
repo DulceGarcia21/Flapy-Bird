@@ -126,12 +126,19 @@ public class Player : MonoBehaviour
                 reproductor.clip = sonidoMuerte;
                 reproductor.Play();
             }
+
+            // Busca el controlador en la escena y enciende la pantalla de Game Over
+            ControladorPausa controlador = FindObjectOfType<ControladorPausa>();
+            if (controlador != null)
+            {
+                controlador.MostrarGameOver();
+            }
         }
     }
 
     void ActualizarUI()
     {
-        if (txtScore != null) txtScore.text = score.ToString();
-        if (txtHighScore != null) txtHighScore.text = "R�cord: " + highScore.ToString();
+        if (txtScore != null) txtScore.text = "Puntuación actual: " + score.ToString();
+        if (txtHighScore != null) txtHighScore.text = "Record: " + highScore.ToString();
     }
 }
