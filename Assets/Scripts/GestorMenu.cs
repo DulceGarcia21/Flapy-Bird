@@ -32,7 +32,7 @@ public class GestorMenu : MonoBehaviour
     public void IniciarJuego()
     {
         
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("Main");
     }
 
     public void MostrarOpciones() { panelPrincipal.SetActive(false); panelOpciones.SetActive(true); }
