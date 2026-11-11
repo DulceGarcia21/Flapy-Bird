@@ -39,6 +39,14 @@ public class ColisionadorTubos : MonoBehaviour
             temp.y = Random.Range(yMin, yMax);
 
             objetoColisionado.transform.position = temp;
+
+            foreach (Transform hijo in objetoColisionado.transform)
+            {
+                if (hijo.gameObject.tag == "PoderInvulnerable" || hijo.gameObject.tag == "PoderPuntos")
+                {
+                    hijo.gameObject.SetActive(true);
+                }
+            }
         }
     }
 }

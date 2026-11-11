@@ -171,32 +171,30 @@ public class Player : MonoBehaviour
         if (txtHighScore != null) txtHighScore.text = "Record: " + highScore.ToString();
     }
 
-    // --- TEMPORIZADORES DE PODERES ---
     IEnumerator RutinaInvulnerabilidad()
     {
         esInvulnerable = true;
         float tiempoRestante = 5.0f;
 
-        // Efecto retro de parpadeo continuo
+        
         while (tiempoRestante > 0)
         {
-            sr.enabled = !sr.enabled; // Apaga y prende la imagen
-            yield return new WaitForSeconds(0.15f); // Velocidad del parpadeo
+            sr.enabled = !sr.enabled; 
+            yield return new WaitForSeconds(0.15f); 
             tiempoRestante -= 0.15f;
         }
 
-        sr.enabled = true; // Asegura que quede visible al terminar
+        sr.enabled = true; 
         esInvulnerable = false;
     }
 
     IEnumerator RutinaPuntosDobles()
     {
         puntosDobles = true;
-        // Opcional: podrías cambiar el color del pájaro aquí usando sr.color = Color.yellow;
 
-        yield return new WaitForSeconds(10.0f); // Espera 10 segundos
+        yield return new WaitForSeconds(10.0f); 
 
         puntosDobles = false;
-        // Si cambiaste el color, devuélvelo aquí usando sr.color = Color.white;
+
     }
 }
