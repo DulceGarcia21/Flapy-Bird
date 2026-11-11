@@ -9,6 +9,8 @@ TagManager:
   - piso
   - tubo grupo
   - tubo
+  - PoderInvulnerable
+  - PoderPuntos
   layers:
   - Default
   - TransparentFX
