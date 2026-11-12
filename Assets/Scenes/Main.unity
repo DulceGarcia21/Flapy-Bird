@@ -19991,7 +19991,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ControladorMusicaJuego
   reproductor: {fileID: 1916823342}
   cancionPista1: {fileID: 8300000, guid: 807822a67799dff459019f2586ed0e36, type: 3}
-  cancionPista2: {fileID: 8300000, guid: 1169fcede2953c64591549814d1ba1bf, type: 3}
+  cancionPista2: {fileID: 8300000, guid: 0720775df6d0aa740a1d6ae82758bc6d, type: 3}
 --- !u!1 &1917002696
 GameObject:
   m_ObjectHideFlags: 0
