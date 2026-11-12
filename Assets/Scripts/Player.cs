@@ -167,7 +167,7 @@ public class Player : MonoBehaviour
 
     void ActualizarUI()
     {
-        if (txtScore != null) txtScore.text = "Puntuación actual: " + score.ToString();
+        if (txtScore != null) txtScore.text = " " + score.ToString();
         if (txtHighScore != null) txtHighScore.text = "Record: " + highScore.ToString();
     }
 

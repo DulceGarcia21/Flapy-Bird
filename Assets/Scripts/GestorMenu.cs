@@ -9,12 +9,12 @@ public class GestorMenu : MonoBehaviour
     public GameObject panelOpciones;
     public GameObject panelCreditos;
 
-    [Header("Audio del Menú")]
+    [Header("Audio del Menu")]
     public AudioSource musicaMenu;
 
     void Start()
     {
-        // Resetea el tiempo por si vienes de un Game Over y muestra solo el menú principal
+        // Resetea el tiempo por si vienes de un Game Over y muestra solo el menu principal
         Time.timeScale = 1f;
         panelPrincipal.SetActive(true);
         panelOpciones.SetActive(false);
