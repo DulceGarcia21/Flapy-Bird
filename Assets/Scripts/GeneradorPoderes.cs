@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class GeneradorPoderes : MonoBehaviour
 {
-    [Header("Configuración de Poderes")]
     public GameObject[] prefabsPoderes; 
     public float tiempoAparicion = 10f; 
     public float distanciaFrenteAlJugador = 15f; 
